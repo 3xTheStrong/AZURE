@@ -1,0 +1,515 @@
+$engine: 3
+$onesync: on
+name: Az Framework 20
+version: 2.0.0
+author: Az
+description: Az-Framework 2.0 FiveM base with core modules, bridges, public resources, ox support, and AMenu compatibility.
+
+tasks:
+  - action: connect_database
+  - action: download_github
+    src: https://github.com/citizenfx/cfx-server-data
+    ref: master
+    subpath: resources
+    dest: ./resources/[cfx-default]
+  - action: ensure_dir
+    path: ./resources/[standalone]
+  - action: ensure_dir
+    path: ./resources/[azure]
+  - action: ensure_dir
+    path: ./resources/[voice]
+  - action: ensure_dir
+    path: ./resources/[bridges]
+  - action: ensure_dir
+    path: ./resources/[local]
+  - action: ensure_dir
+    path: ./tmp/files
+  - action: ensure_dir
+    path: ./tmp/bridges
+  - action: download_file
+    url: https://github.com/overextended/oxmysql/releases/latest/download/oxmysql.zip
+    path: ./tmp/files/oxmysql.zip
+  - action: unzip
+    src: ./tmp/files/oxmysql.zip
+    dest: ./resources/[standalone]
+  - action: download_file
+    url: https://github.com/overextended/ox_lib/releases/latest/download/ox_lib.zip
+    path: ./tmp/files/ox_lib.zip
+  - action: unzip
+    src: ./tmp/files/ox_lib.zip
+    dest: ./resources/[standalone]
+  - action: download_file
+    url: https://github.com/overextended/ox_target/releases/latest/download/ox_target.zip
+    path: ./tmp/files/ox_target.zip
+  - action: unzip
+    src: ./tmp/files/ox_target.zip
+    dest: ./resources/[standalone]
+  - action: download_file
+    url: https://github.com/Azure-Framework/txRecipe/raw/main/assets/ox_inventory-az.zip
+    path: ./tmp/files/ox_inventory-az.zip
+  - action: unzip
+    src: ./tmp/files/ox_inventory-az.zip
+    dest: ./resources/[standalone]
+  - action: download_file
+    url: https://github.com/Azure-Framework/txRecipe/raw/main/assets/ox_inventory_restart_helper.zip
+    path: ./tmp/files/ox_inventory_restart_helper.zip
+  - action: unzip
+    src: ./tmp/files/ox_inventory_restart_helper.zip
+    dest: ./resources/[standalone]
+  - action: download_github
+    src: https://github.com/pedr0fontoura/fivem-appearance
+    ref: v1.3.1
+    dest: ./resources/[standalone]/fivem-appearance
+  - action: download_github
+    src: https://github.com/BaziForYou/MugShotBase64
+    ref: main
+    dest: ./tmp/files/MugShotBase64
+  - action: move_path
+    src: ./tmp/files/MugShotBase64/MugShotBase64
+    dest: ./resources/[standalone]/MugShotBase64
+    overwrite: true
+  - action: download_github
+    src: https://github.com/Gl1tchStudios/glitch-minigames
+    ref: main
+    dest: ./resources/[standalone]/glitch-minigames
+  - action: download_github
+    src: https://github.com/AvarianKnight/pma-voice
+    ref: main
+    dest: ./resources/[voice]/pma-voice
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-Framework
+    ref: main
+    dest: ./resources/[azure]/Az-Framework
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-Admin
+    ref: main
+    dest: ./resources/[azure]/Az-Admin
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-MDT
+    ref: main
+    dest: ./resources/[azure]/Az-MDT
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-PoliceMenu
+    ref: main
+    dest: ./resources/[azure]/Az-PoliceMenu
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-5PD
+    ref: main
+    dest: ./resources/[azure]/Az-5PD
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-Ambulance
+    ref: main
+    dest: ./resources/[azure]/Az-Ambulance
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-Fire
+    ref: main
+    dest: ./resources/[azure]/Az-Fire
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-Armory
+    ref: main
+    dest: ./resources/[azure]/Az-Armory
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-Radio
+    ref: main
+    dest: ./resources/[azure]/Az-Radio
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-ParkRangers
+    ref: main
+    dest: ./resources/[azure]/Az-ParkRangers
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-FingerPrints
+    ref: main
+    dest: ./resources/[azure]/Az-FingerPrints
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-Hunting
+    ref: main
+    dest: ./resources/[azure]/Az-Hunting
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-Fishing
+    ref: main
+    dest: ./resources/[azure]/Az-Fishing
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-FishFinder
+    ref: main
+    dest: ./resources/[azure]/Az-FishFinder
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-Farming
+    ref: main
+    dest: ./resources/[azure]/Az-Farming
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-Camping
+    ref: main
+    dest: ./resources/[azure]/Az-Camping
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-IllegalFishing
+    ref: main
+    dest: ./resources/[azure]/Az-IllegalFishing
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-Drugs
+    ref: main
+    dest: ./resources/[azure]/Az-Drugs
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-JobCenter
+    ref: main
+    dest: ./resources/[azure]/Az-JobCenter
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-JobGarages
+    ref: main
+    dest: ./resources/[azure]/Az-JobGarages
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-Jobs
+    ref: main
+    dest: ./resources/[azure]/Az-Jobs
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-Jailing
+    ref: main
+    dest: ./resources/[azure]/Az-Jailing
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-Marketplace
+    ref: main
+    dest: ./resources/[azure]/Az-Marketplace
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-Businesses
+    ref: main
+    dest: ./resources/[azure]/Az-Businesses
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-Dealership
+    ref: main
+    dest: ./resources/[azure]/Az-Dealership
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-Dealerships
+    ref: main
+    dest: ./resources/[azure]/Az-Dealerships
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-Inventory
+    ref: main
+    dest: ./resources/[azure]/Az-Inventory
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-TowJob
+    ref: main
+    dest: ./resources/[azure]/Az-TowJob
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-GoPostal
+    ref: main
+    dest: ./resources/[azure]/Az-GoPostal
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-GarbageJob
+    ref: main
+    dest: ./resources/[azure]/Az-GarbageJob
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-Miner
+    ref: main
+    dest: ./resources/[azure]/Az-Miner
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-CoffeeJob
+    ref: main
+    dest: ./resources/[azure]/Az-CoffeeJob
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-Amazon
+    ref: main
+    dest: ./resources/[azure]/Az-Amazon
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-LogJob
+    ref: main
+    dest: ./resources/[azure]/Az-LogJob
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-WeatherSystem
+    ref: main
+    dest: ./resources/[azure]/Az-WeatherSystem
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-Levels
+    ref: main
+    dest: ./resources/[azure]/Az-Levels
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-ConfigManager
+    ref: main
+    dest: ./resources/[azure]/Az-ConfigManager
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-Loading
+    ref: main
+    dest: ./resources/[azure]/Az-Loading
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-Opticom
+    ref: main
+    dest: ./resources/[azure]/Az-Opticom
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-TacLights
+    ref: main
+    dest: ./resources/[azure]/Az-TacLights
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-PedRob
+    ref: main
+    dest: ./resources/[azure]/Az-PedRob
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-4x4
+    ref: main
+    dest: ./resources/[azure]/Az-4x4
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-Attach
+    ref: main
+    dest: ./resources/[azure]/Az-Attach
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-ChopShop
+    ref: main
+    dest: ./resources/[azure]/Az-ChopShop
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-DrugTraffic
+    ref: main
+    dest: ./resources/[azure]/Az-DrugTraffic
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-Draggy
+    ref: main
+    dest: ./resources/[azure]/Az-Draggy
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-Moneytruck
+    ref: main
+    dest: ./resources/[azure]/Az-Moneytruck
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-Luckywheel
+    ref: main
+    dest: ./resources/[azure]/Az-Luckywheel
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-Quests
+    ref: main
+    dest: ./resources/[azure]/Az-Quests
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-Rules
+    ref: main
+    dest: ./resources/[azure]/Az-Rules
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-Scoreboard
+    ref: main
+    dest: ./resources/[azure]/Az-Scoreboard
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-Schedule1
+    ref: main
+    dest: ./resources/[azure]/Az-Schedule1
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-Slots
+    ref: main
+    dest: ./resources/[azure]/Az-Slots
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-VehicleSystems
+    ref: main
+    dest: ./resources/[azure]/Az-VehicleSystems
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-WeaponShop
+    ref: main
+    dest: ./resources/[azure]/Az-WeaponShop
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-FirstJoin
+    ref: main
+    dest: ./resources/[azure]/Az-FirstJoin
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-QBCore-Bridge
+    ref: main
+    dest: ./tmp/bridges/Az-QBCore-Bridge
+  - action: move_path
+    src: ./tmp/bridges/Az-QBCore-Bridge
+    dest: ./resources/[bridges]/qb-core
+    overwrite: true
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-QBInventory-Bridge
+    ref: main
+    dest: ./tmp/bridges/Az-QBInventory-Bridge
+  - action: move_path
+    src: ./tmp/bridges/Az-QBInventory-Bridge
+    dest: ./resources/[bridges]/qb-inventory
+    overwrite: true
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-QBTarget-Bridge
+    ref: main
+    dest: ./tmp/bridges/Az-QBTarget-Bridge
+  - action: move_path
+    src: ./tmp/bridges/Az-QBTarget-Bridge
+    dest: ./resources/[bridges]/qb-target
+    overwrite: true
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-ESX-Bridge
+    ref: main
+    dest: ./tmp/bridges/Az-ESX-Bridge
+  - action: move_path
+    src: ./tmp/bridges/Az-ESX-Bridge
+    dest: ./resources/[bridges]/es_extended
+    overwrite: true
+  - action: download_github
+    src: https://github.com/Azure-Framework/Az-NDCore-Bridge
+    ref: main
+    dest: ./tmp/bridges/Az-NDCore-Bridge
+  - action: move_path
+    src: ./tmp/bridges/Az-NDCore-Bridge
+    dest: ./resources/[bridges]/ND_Core
+    overwrite: true
+  - action: download_github
+    src: https://github.com/Azure-Framework/AMenu
+    ref: main
+    dest: ./tmp/files/AMenu
+  - action: move_path
+    src: ./tmp/files/AMenu/AMenu
+    dest: ./resources/[standalone]/AMenu
+    overwrite: true
+  - action: move_path
+    src: ./tmp/files/AMenu/AMenu-Bridge
+    dest: ./resources/[standalone]/AMenu-Bridge
+    overwrite: true
+  - action: query_database
+    file: ./resources/[azure]/Az-Framework/import.sql
+  - action: write_file
+    file: ./server.cfg
+    data: |
+      {{serverEndpoints}}
+      sv_scriptHookAllowed 0
+      sv_maxclients {{maxClients}}
+      sv_enforceGameBuild 3570
+      set onesync on
+      sets locale "en-US"
+      sets tags "roleplay, az-framework, amenu, public, leo, civilian, jobs, economy, lore-friendly, new-player-friendly"
+      sets Framework "Az-Framework"
+      sets framework "Az-Framework"
+      sv_hostname "{{serverName}} | Az-Framework 2.0"
+      sets sv_projectName "{{serverName}}"
+      sets sv_projectDesc "Az-Framework 2.0 server base with core modules, bridges, inventory support, public-safety resources, jobs, and AMenu compatibility."
+      sv_endpointPrivacy true
+      sv_licenseKey "{{svLicense}}"
+      set steam_webApiKey "none"
+      set mysql_connection_string "{{dbConnectionString}}"
+      set DISCORD_BOT_TOKEN ""
+      set DISCORD_GUILD_ID ""
+      set DISCORD_WEBHOOK_URL ""
+      set AZ_ADMIN_ROLE_IDS ""
+      set AZ_STAFF_ROLE_IDS ""
+      set resources_useSystemChat false
+      setr qb_locale "en"
+      setr inventory:framework "az"
+      setr inventory:accounts ["money"]
+      setr inventory:azframeworkmoney 1
+      setr inventory:azdebug 0
+      setr inventory:keys ["F2", "K", "TAB"]
+      setr inventory:slots 50
+      setr inventory:weight 30000
+      setr inventory:dropslots 50
+      setr inventory:dropweight 30000
+      setr inventory:imagepath "nui://ox_inventory/web/images"
+      setr inventory:target true
+      setr inventory:nativeweaponwheel 1
+      setr inventory:weaponwheel 1
+      setr inventory:disableweaponitems 1
+      setr inventory:disableweapons 1
+      setr inventory:weaponmismatch false
+      setr inventory:weaponanims false
+      setr inventory:weaponnotify false
+      setr inventory:suppresspickups 0
+      set inventory:versioncheck true
+      set inventory:loglevel 1
+      setr inventory:oxconfig_ace "ox_inventory.oxconfig"
+      setr inventory:oxconfig_max_config_kb 2048
+      setr inventory:oxconfig_max_image_kb 2048
+      setr amenu_use_permissions true
+      setr amenu_menu_staff_only false
+      setr amenu_menu_toggle_key "M"
+      setr amenu_noclip_toggle_key "F2"
+      setr amenu_keymapping_id "Default"
+      setr fivem-appearance:customization 1
+      add_ace group.admin command allow
+      add_ace group.admin command.quit deny
+      {{addPrincipalsMaster}}
+      add_ace group.admin ox_inventory.oxconfig allow
+      add_ace group.admin command.oxconfig allow
+      add_ace group.admin command.oxconfigrestart allow
+      add_ace resource.ox_inventory command.restart allow
+      add_ace resource.ox_inventory_restart_helper command.restart allow
+      add_ace group.admin azframework.setup allow
+      add_ace group.admin azadmin.use allow
+      add_ace group.admin az_mdt.open allow
+      add_ace group.admin az_mdt.admin allow
+      add_ace group.admin az_mdt.civ allow
+      add_ace group.admin az_mdt.dmv allow
+      add_ace group.admin az_mdt.leochat allow
+      add_ace group.admin az_mdt.supervisor allow
+      add_ace group.admin "AMenu.Framework.Admin" allow
+      add_ace group.admin "AMenu.Framework.Menu" allow
+      add_ace group.admin "AMenu.AzFramework.Admin" allow
+      add_ace group.admin "AMenu.Staff" allow
+      exec resources/[standalone]/AMenu/config/permissions.cfg
+      ensure mapmanager
+      ensure spawnmanager
+      ensure sessionmanager
+      ensure basic-gamemode
+      ensure hardcap
+      ensure rconlog
+      ensure baseevents
+      ensure oxmysql
+      ensure ox_lib
+      ensure ox_target
+      ensure fivem-appearance
+      ensure MugShotBase64
+      ensure glitch-minigames
+      ensure pma-voice
+      ensure Az-Framework
+      ensure qb-core
+      ensure qb-inventory
+      ensure qb-target
+      ensure es_extended
+      ensure ND_Core
+      ensure AMenu-Bridge
+      ensure AMenu
+      ensure ox_inventory
+      ensure ox_inventory_restart_helper
+      ensure Az-Admin
+      ensure Az-MDT
+      ensure Az-PoliceMenu
+      ensure Az-5PD
+      ensure Az-Ambulance
+      ensure Az-Fire
+      ensure Az-Armory
+      ensure Az-Radio
+      ensure Az-ParkRangers
+      ensure Az-FingerPrints
+      ensure Az-Hunting
+      ensure Az-Fishing
+      ensure Az-FishFinder
+      ensure Az-Farming
+      ensure Az-Camping
+      ensure Az-IllegalFishing
+      ensure Az-Drugs
+      ensure Az-JobCenter
+      ensure Az-JobGarages
+      ensure Az-Jobs
+      ensure Az-Jailing
+      ensure Az-Marketplace
+      ensure Az-Businesses
+      ensure Az-Dealership
+      ensure Az-Dealerships
+      ensure Az-Inventory
+      ensure Az-TowJob
+      ensure Az-GoPostal
+      ensure Az-GarbageJob
+      ensure Az-Miner
+      ensure Az-CoffeeJob
+      ensure Az-Amazon
+      ensure Az-LogJob
+      ensure Az-WeatherSystem
+      ensure Az-Levels
+      ensure Az-ConfigManager
+      ensure Az-Loading
+      ensure Az-Opticom
+      ensure Az-TacLights
+      ensure Az-PedRob
+      ensure Az-4x4
+      ensure Az-Attach
+      ensure Az-ChopShop
+      ensure Az-DrugTraffic
+      ensure Az-Draggy
+      ensure Az-Moneytruck
+      ensure Az-Luckywheel
+      ensure Az-Quests
+      ensure Az-Rules
+      ensure Az-Scoreboard
+      ensure Az-Schedule1
+      ensure Az-Slots
+      ensure Az-VehicleSystems
+      ensure Az-WeaponShop
+      ensure Az-FirstJoin
+      
+  - action: remove_path
+    path: ./tmp
